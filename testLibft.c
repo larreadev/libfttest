@@ -41,10 +41,23 @@ void test_digitos(void) {
     TEST_ASSERT_FT(!!ft_isdigit(57), !!isdigit(57), "Detecta numero 9");
     TEST_ASSERT_FT(!!ft_isdigit('a'), !!isdigit('a'), "Rechaza letra 'a'");
 }
+void test_alnum(void) {
+    printf("--- Probando ft_isalnum ---\n");
+    TEST_ASSERT_FT(!!ft_isalnum('0'), !!isalnum('0'), "Detecta numero 0");
+    TEST_ASSERT_FT(!!ft_isalnum('9'), !!isalnum('9'), "Detecta numero 9");
+    TEST_ASSERT_FT(!!ft_isalnum(9), !!isalnum(9), "No detecta numero 9");
+    TEST_ASSERT_FT(!!ft_isalnum(0), !!isalnum(0), "No detecta numero 0");
+    TEST_ASSERT_FT(!!ft_isalnum(48), !!isalnum(48), "Detecta numero 0");
+    TEST_ASSERT_FT(!!ft_isalnum(57), !!isalnum(57), "Detecta numero 9");
+    TEST_ASSERT_FT(!!ft_isalnum('a'), !!isalnum('a'), "Detecta letra 'a'");
+    TEST_ASSERT_FT(!!ft_isalnum(8), !!isalnum(8), "Rechaza ' '");
+    TEST_ASSERT_FT(!!ft_isalnum('#'), !!isalnum('#'), "Rechaza caracter '#'");
+}
 
 int main(void) {
     test_letras();
     test_digitos();
+    test_alnum();
     return 0;
 }
 
