@@ -34,12 +34,12 @@ void test_letras(void) {
 void test_digitos(void) {
     printf("--- Probando ft_isdigit ---\n");
     TEST_ASSERT_FT(!!ft_isdigit('0'), !!isdigit('0'), "Detecta numero 0");
-    TEST_ASSERT(ft_isdigit('9') == 0, "Detecta numero 9");
-    TEST_ASSERT(ft_isdigit(9) != 0, "No detecta numero 9");
-    TEST_ASSERT(ft_isdigit(0) != 0, "No detecta numero 0");
-    TEST_ASSERT(ft_isdigit(48) == 0, "Detecta numero 0");
-    TEST_ASSERT(ft_isdigit(57) == 0, "Detecta numero 9");
-    TEST_ASSERT(ft_isdigit('a') != 0, "Rechaza letra 'a'");
+    TEST_ASSERT_FT(!!ft_isdigit('9'), !!isdigit('9'), "Detecta numero 9");
+    TEST_ASSERT_FT(!!ft_isdigit(9), !!isdigit(9), "No detecta numero 9");
+    TEST_ASSERT_FT(!!ft_isdigit(0), !!isdigit(0), "No detecta numero 0");
+    TEST_ASSERT_FT(!!ft_isdigit(48), !!isdigit(48), "Detecta numero 0");
+    TEST_ASSERT_FT(!!ft_isdigit(57), !!isdigit(57), "Detecta numero 9");
+    TEST_ASSERT_FT(!!ft_isdigit('a'), !!isdigit('a'), "Rechaza letra 'a'");
 }
 
 int main(void) {
