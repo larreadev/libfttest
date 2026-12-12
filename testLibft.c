@@ -16,7 +16,7 @@
     } \
 } while (0)
 
-#define TEST_ASSERT(condicion, condicion2) do { \
+#define TEST_ASSERT_FT(condicion, condicion2, mensaje) do { \
     if (condicion==condicion2) { \
         printf(VERDE "[OK]" RESET " %s\n", mensaje); \
     } else { \
@@ -33,7 +33,7 @@ void test_letras(void) {
 
 void test_digitos(void) {
     printf("--- Probando ft_isdigit ---\n");
-    TEST_ASSERT(ft_isdigit('0') == isdigit('0'), "Detecta numero 0");
+    TEST_ASSERT_FT(ft_isdigit('0') == isdigit('0'), "Detecta numero 0");
     TEST_ASSERT(ft_isdigit('9') == 0, "Detecta numero 9");
     TEST_ASSERT(ft_isdigit(9) != 0, "No detecta numero 9");
     TEST_ASSERT(ft_isdigit(0) != 0, "No detecta numero 0");
