@@ -16,6 +16,14 @@
     } \
 } while (0)
 
+#define TEST_ASSERT(condicion, condicion2) do { \
+    if (condicion==condicion2) { \
+        printf(VERDE "[OK]" RESET " %s\n", mensaje); \
+    } else { \
+        printf(ROJO "[KO]" RESET " %s (en %s:%d)\n", mensaje, __FILE__, __LINE__); \
+    } \
+} while (0)
+
 void test_letras(void) {
     printf("--- Probando ft_isalpha ---\n");
     TEST_ASSERT(ft_isalpha('a') == 0, "Detecta letra minuscula 'a'");
@@ -25,7 +33,7 @@ void test_letras(void) {
 
 void test_digitos(void) {
     printf("--- Probando ft_isdigit ---\n");
-    TEST_ASSERT(ft_isdigit('0') == 0, "Detecta numero 0");
+    TEST_ASSERT(ft_isdigit('0') == isdigit('0'), "Detecta numero 0");
     TEST_ASSERT(ft_isdigit('9') == 0, "Detecta numero 9");
     TEST_ASSERT(ft_isdigit(9) != 0, "No detecta numero 9");
     TEST_ASSERT(ft_isdigit(0) != 0, "No detecta numero 0");
