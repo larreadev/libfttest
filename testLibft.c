@@ -26,9 +26,9 @@
 
 void test_letras(void) {
     printf("--- Probando ft_isalpha ---\n");
-    TEST_ASSERT_FT(!!ft_isalpha('a') == !!isalpha('a'), "Detecta letra minuscula 'a'");
-    TEST_ASSERT_FT(!!ft_isalpha('Z') == !!isalpha('Z'), "Detecta letra mayuscula 'Z'");
-    TEST_ASSERT_FT(!!ft_isalpha('5') == !!_isalpha('5'), "Rechaza el numero '5'");
+    TEST_ASSERT_FT(!!ft_isalpha('a'), !!isalpha('a'), "Detecta letra minuscula 'a'");
+    TEST_ASSERT_FT(!!ft_isalpha('Z'), !!isalpha('Z'), "Detecta letra mayuscula 'Z'");
+    TEST_ASSERT_FT(!!ft_isalpha('5'), !!isalpha('5'), "Rechaza el numero '5'");
 }
 
 void test_digitos(void) {
