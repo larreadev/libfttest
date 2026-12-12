@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <ctype.h>
 
-#include "libft.h"
+#include "../libft.h"
 
 
 #define VERDE "\033[0;32m"
