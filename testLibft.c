@@ -110,7 +110,7 @@ int main(void) {
     test_ascii();
     test_print();
     test_strlen();
-    test_tolower();ç
+    test_tolower();
     return 0;
 }
 
