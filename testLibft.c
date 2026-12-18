@@ -3,7 +3,6 @@
 
 #include "../libft.h"
 
-
 #define VERDE "\033[0;32m"
 #define ROJO  "\033[0;31m"
 #define RESET "\033[0m"
@@ -54,10 +53,17 @@ void test_alnum(void) {
     TEST_ASSERT_FT(!!ft_isalnum('#'), !!isalnum('#'), "Rechaza caracter '#'");
 }
 
+void test_ascii(void) {
+    printf("--- Probando ft_isascii ---\n");
+    TEST_ASSERT_FT(!!ft_isascii(0), !!isascii(0), "Detecta 0");
+    TEST_ASSERT_FT(!!ft_isascii(127), !!isascii(127), "Detecta 0");
+}
+
 int main(void) {
     test_letras();
     test_digitos();
     test_alnum();
+    test_ascii();
     return 0;
 }
 
