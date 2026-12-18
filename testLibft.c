@@ -103,6 +103,28 @@ void test_tolower(void) {
     TEST_ASSERT_FT(ft_tolower(EOF), tolower(EOF), "Mantiene EOF (-1)");
 }
 
+void test_toupper(void) {
+    printf("--- Probando ft_toupper ---\n");
+    // Letras minúsculas (deben convertirse a mayúsculas)
+    TEST_ASSERT_FT(ft_toupper('a'), toupper('a'), "Convierte 'a' en 'A'");
+    TEST_ASSERT_FT(ft_toupper('z'), toupper('z'), "Convierte 'z' en 'Z'");
+    TEST_ASSERT_FT(ft_toupper('m'), toupper('m'), "Convierte 'm' en 'M'");
+
+    // Letras mayúsculas (deben quedarse igual)
+    TEST_ASSERT_FT(ft_toupper('A'), toupper('A'), "Mantiene 'A' sin cambios");
+    TEST_ASSERT_FT(ft_toupper('Z'), toupper('Z'), "Mantiene 'Z' sin cambios");
+
+    // Caracteres no alfabéticos y límites ASCII (deben quedarse igual)
+    TEST_ASSERT_FT(ft_toupper('`'), toupper('`'), "Mantiene '`' (96, justo antes de 'a')");
+    TEST_ASSERT_FT(ft_toupper('{'), toupper('{'), "Mantiene '{' (123, justo despues de 'z')");
+    TEST_ASSERT_FT(ft_toupper('0'), toupper('0'), "Mantiene digito '0'");
+    TEST_ASSERT_FT(ft_toupper(' '), toupper(' '), "Mantiene espacio ' '");
+    TEST_ASSERT_FT(ft_toupper('\n'), toupper('\n'), "Mantiene '\\n'");
+    TEST_ASSERT_FT(ft_toupper(0), toupper(0), "Mantiene 0 (NUL)");
+    TEST_ASSERT_FT(ft_toupper(127), toupper(127), "Mantiene 127 (DEL)");
+    TEST_ASSERT_FT(ft_toupper(EOF), toupper(EOF), "Mantiene EOF (-1)");
+}
+
 int main(void) {
     test_letras();
     test_digitos();
@@ -111,6 +133,7 @@ int main(void) {
     test_print();
     test_strlen();
     test_tolower();
+    test_toupper();
     return 0;
 }
 
