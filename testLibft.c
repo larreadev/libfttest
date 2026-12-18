@@ -75,10 +75,11 @@ void test_print(void) {
 }
 
 void test_strlen(void) {
-    printf("--- Probando ft_isprint ---\n");
-    TEST_ASSERT_FT(!!ft_strlen("ñ"), !!strlen("ñ"), "No detecta 2 para ñ");
-    TEST_ASSERT_FT(!!ft_strlen("\n\t\r\v\f"), !!strlen("\n\t\r\v\f"), "No detecta 5 para \\n\\t\\r\\v\\f");
-    TEST_ASSERT_FT(!!ft_strlen("abc\0def"), !!strlen("abc\0def"), "No detecta 3 para abc\\0def");
+    printf("--- Probando ft_strlen ---\n");
+    TEST_ASSERT_FT(!!ft_strlen("ñ"), !!strlen("ñ"), "Detecta 2 para ñ");
+    TEST_ASSERT_FT(!!ft_strlen("\n\t\r\v\f"), !!strlen("\n\t\r\v\f"), "Detecta 5 para \\n\\t\\r\\v\\f");
+    TEST_ASSERT_FT(!!ft_strlen("abc\0def"), !!strlen("abc\0def"), "Detecta 3 para abc\\0def");
+    TEST_ASSERT_FT(!!ft_strlen("Hola mundo!"), !!strlen("Hola mundo!"), "Detecta 11 para Hola mundo!");
 }
 
 int main(void) {
