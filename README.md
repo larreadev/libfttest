@@ -16,6 +16,7 @@ Suite de pruebas unitarias ligera y sin dependencias externas diseñada para val
 - `ft_isascii`
 - `ft_isprint`
 - `ft_strlen`
+- `ft_tolower`
 
 ## 📂 Estructura recomendada del proyecto
 El tester asume que se encuentra dentro de un subdirectorio en la raíz de tu `libft` (por la ruta `#include "../libft.h"`):

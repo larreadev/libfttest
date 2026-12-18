@@ -81,6 +81,27 @@ void test_strlen(void) {
     TEST_ASSERT_FT(!!ft_strlen("abc\0def"), !!strlen("abc\0def"), "Detecta 3 para abc\\0def");
     TEST_ASSERT_FT(!!ft_strlen("Hola mundo!"), !!strlen("Hola mundo!"), "Detecta 11 para Hola mundo!");
 }
+void test_tolower(void) {
+    printf("--- Probando ft_tolower ---\n");
+    // Letras mayúsculas (deben convertirse a minúsculas)
+    TEST_ASSERT_FT(ft_tolower('A'), tolower('A'), "Convierte 'A' en 'a'");
+    TEST_ASSERT_FT(ft_tolower('Z'), tolower('Z'), "Convierte 'Z' en 'z'");
+    TEST_ASSERT_FT(ft_tolower('M'), tolower('M'), "Convierte 'M' en 'm'");
+
+    // Letras minúsculas (deben quedarse igual)
+    TEST_ASSERT_FT(ft_tolower('a'), tolower('a'), "Mantiene 'a' sin cambios");
+    TEST_ASSERT_FT(ft_tolower('z'), tolower('z'), "Mantiene 'z' sin cambios");
+
+    // Caracteres no alfabéticos y límites ASCII (deben quedarse igual)
+    TEST_ASSERT_FT(ft_tolower('@'), tolower('@'), "Mantiene '@' (64, justo antes de 'A')");
+    TEST_ASSERT_FT(ft_tolower('['), tolower('['), "Mantiene '[' (91, justo despues de 'Z')");
+    TEST_ASSERT_FT(ft_tolower('0'), tolower('0'), "Mantiene digito '0'");
+    TEST_ASSERT_FT(ft_tolower(' '), tolower(' '), "Mantiene espacio ' '");
+    TEST_ASSERT_FT(ft_tolower('\n'), tolower('\n'), "Mantiene '\\n'");
+    TEST_ASSERT_FT(ft_tolower(0), tolower(0), "Mantiene 0 (NUL)");
+    TEST_ASSERT_FT(ft_tolower(127), tolower(127), "Mantiene 127 (DEL)");
+    TEST_ASSERT_FT(ft_tolower(EOF), tolower(EOF), "Mantiene EOF (-1)");
+}
 
 int main(void) {
     test_letras();
@@ -89,6 +110,7 @@ int main(void) {
     test_ascii();
     test_print();
     test_strlen();
+    test_tolower();ç
     return 0;
 }
 
