@@ -59,7 +59,18 @@ void test_ascii(void) {
     TEST_ASSERT_FT(!!ft_isascii(127), !!isascii(127), "Detecta 0");
     TEST_ASSERT_FT(!!ft_isascii(-1), !!isascii(-1), "No detecta -1");
     TEST_ASSERT_FT(!!ft_isascii(128), !!isascii(128), "No detecta 128");
-    TEST_ASSERT_FT(!!ft_isascii('\n'), !!isascii('\n'), "No detecta \\n");
+    TEST_ASSERT_FT(!!ft_isascii('\n'), !!isascii('\n'), "Detecta \\n");
+}
+
+void test_print(void) {
+    printf("--- Probando ft_isprint ---\n");
+    TEST_ASSERT_FT(!!ft_isprint(31), !!isprint(31), "No detecta 31");
+    TEST_ASSERT_FT(!!ft_isprint('\t'), !!isprint('\t'), "No detecta \\t");
+    TEST_ASSERT_FT(!!ft_isprint(128), !!isprint(128), "No detecta 128");
+    TEST_ASSERT_FT(!!ft_isprint(32), !!isprint(32), "Detecta 32");
+    TEST_ASSERT_FT(!!ft_isprint(126), !!isprint(126), "Detecta 126");
+    TEST_ASSERT_FT(!!ft_isprint(' '), !!isprint(' '), "Detecta \' \'");
+    TEST_ASSERT_FT(!!ft_isprint('~'), !!isprint('~'), "Detecta \'~ \'");
 }
 
 int main(void) {
@@ -67,6 +78,7 @@ int main(void) {
     test_digitos();
     test_alnum();
     test_ascii();
+    test_print();
     return 0;
 }
 
