@@ -73,12 +73,20 @@ void test_print(void) {
     TEST_ASSERT_FT(!!ft_isprint('~'), !!isprint('~'), "Detecta \'~ \'");
 }
 
+void test_strlen(void) {
+    printf("--- Probando ft_isprint ---\n");
+    TEST_ASSERT_FT(!!ft_strlen("ñ"), !!strlen("ñ"), "No detecta 2 para ñ");
+    TEST_ASSERT_FT(!!ft_strlen("\n\t\r\v\f"), !!strlen("\n\t\r\v\f"), "No detecta 5 para \\n\\t\\r\\v\\f");
+    TEST_ASSERT_FT(!!ft_strlen("abc\0def"), !!strlen("abc\0def"), "No detecta 3 para abc\\0def");
+}
+
 int main(void) {
     test_letras();
     test_digitos();
-    test_alnum();
+    test_alnum()
     test_ascii();
     test_print();
+    test_strlen();
     return 0;
 }
 
