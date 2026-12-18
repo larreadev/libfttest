@@ -83,7 +83,7 @@ void test_strlen(void) {
 int main(void) {
     test_letras();
     test_digitos();
-    test_alnum()
+    test_alnum();
     test_ascii();
     test_print();
     test_strlen();
