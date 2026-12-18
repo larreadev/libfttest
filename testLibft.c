@@ -57,6 +57,9 @@ void test_ascii(void) {
     printf("--- Probando ft_isascii ---\n");
     TEST_ASSERT_FT(!!ft_isascii(0), !!isascii(0), "Detecta 0");
     TEST_ASSERT_FT(!!ft_isascii(127), !!isascii(127), "Detecta 0");
+    TEST_ASSERT_FT(!!ft_isascii(-1), !!isascii(-1), "No detecta -1");
+    TEST_ASSERT_FT(!!ft_isascii(128), !!isascii(128), "No detecta 128");
+    TEST_ASSERT_FT(!!ft_isascii('\n'), !!isascii('\n'), "No detecta \\n");
 }
 
 int main(void) {
