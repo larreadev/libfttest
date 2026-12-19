@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <ctype.h>
 #include <string.h>
+#include <bsd/string.h>
 
 #include "../libft.h"
 
@@ -125,6 +126,42 @@ void test_toupper(void) {
     TEST_ASSERT_FT(ft_toupper(EOF), toupper(EOF), "Mantiene EOF (-1)");
 }
 
+void test_memset(void) {
+    printf("--- Probando ft_memset ---\n");
+
+    char buffer1[50];
+    char buffer2[50];
+
+    // Test 1: Rellenar parte de un buffer con un carácter
+    bzero(buffer1, 50);
+    bzero(buffer2, 50);
+    ft_memset(buffer1, 'A', 10);
+    memset(buffer2, 'A', 10);
+    TEST_ASSERT(memcmp(buffer1, buffer2, 20) == 0, "Rellena los primeros 10 bytes con 'A'");
+
+    // Test 2: Rellenar con '\0' (ceros)
+    bzero(buffer1, 50);
+    bzero(buffer2, 50);
+    // Ponemos algo primero para asegurar que sobreescribe
+    memset(buffer1, 'X', 20);
+    memset(buffer2, 'X', 20);
+    ft_memset(buffer1, '\0', 15);
+    memset(buffer2, '\0', 15);
+    TEST_ASSERT(memcmp(buffer1, buffer2, 20) == 0, "Rellena con bytes nulos '\\0'");
+
+    // Test 3: Rellenar todo el buffer con un valor numérico (ej. 42 / '*')
+    bzero(buffer1, 50);
+    bzero(buffer2, 50);
+    ft_memset(buffer1, 42, 40);
+    memset(buffer2, 42, 40);
+    TEST_ASSERT(memcmp(buffer1, buffer2, 50) == 0, "Rellena con valor ASCII 42 ('*')");
+
+    // Test 4: Comprobar que devuelve el puntero original (valor de retorno de memset)
+    char dest1[10];
+    char dest2[10];
+    TEST_ASSERT(ft_memset(dest1, 'Z', 5) == (void *)dest1, "Devuelve el puntero recibido correctamente");
+}
+
 int main(void) {
     test_letras();
     test_digitos();
@@ -134,6 +171,6 @@ int main(void) {
     test_strlen();
     test_tolower();
     test_toupper();
+    test_memset();
     return 0;
 }
-
