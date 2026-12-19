@@ -158,7 +158,6 @@ void test_memset(void) {
 
     // Test 4: Comprobar que devuelve el puntero original (valor de retorno de memset)
     char dest1[10];
-    char dest2[10];
     TEST_ASSERT(ft_memset(dest1, 'Z', 5) == (void *)dest1, "Devuelve el puntero recibido correctamente");
 }
 
